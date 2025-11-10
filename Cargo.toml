@@ -4,22 +4,20 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-anyhow = { version = "1.0.100", features = ["backtrace"] }
-dotenvy = "0.15.7"
-sea-orm = { version = "2.0.0-rc.18", features = [
-    "sqlx-postgres",
-    "runtime-tokio-rustls",
-    "debug-print",
-    "macros",
-    "rbac",
-    "seaography",
-    "with-chrono",
-    "with-json",
-    "with-uuid",
-]}
-serde = { version = "1.0.228", features = ["derive"]}
-serde_json = { version = "1.0.145" }
-thiserror = "2.0.17"
-tokio = { version = "1.48.0", features = ["full"] }
-tracing = "0.1.41"
-tracing-subscriber = { version = "0.3.20", features = ["chrono", "env-filter", "json", "serde", "serde_json", "tracing"] }
+axum = { version = "0.8" }
+async-graphql-axum = { version = "7.0" }
+dotenv = "0.15.0"
+tokio = { version = "1.29.1", features = ["macros", "rt-multi-thread"] }
+tracing = { version = "0.1.37" }
+tracing-subscriber = { version = "0.3.17" }
+
+[dependencies.sea-orm]
+version = "~2.0.0-rc"
+features = ["sqlx-postgres", "runtime-tokio-rustls", "seaography"]
+
+[dependencies.seaography]
+version = "~2.0.0-rc.4" # seaography version
+features = ["with-decimal", "with-chrono"]
+
+[workspace]
+members = [".", "migration"]
