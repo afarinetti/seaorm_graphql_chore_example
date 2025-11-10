@@ -1,3 +1,35 @@
-fn main() {
-    println!("Hello, world!");
+use std::time::Duration;
+use dotenvy::dotenv;
+use sea_orm::{ConnectOptions, Database};
+use tracing_subscriber::{
+    fmt, EnvFilter,
+    layer::SubscriberExt,
+    util::SubscriberInitExt
+};
+
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    tracing_subscriber::registry()
+        .with(fmt::layer())
+        .with(EnvFilter::from_default_env())
+        .init();
+
+    dotenv().ok();
+
+    let database_url = std::env::var("DATABASE_URL")?;
+
+    let mut opt = ConnectOptions::new(&database_url);
+    opt.max_connections(100)
+        .min_connections(5)
+        .connect_timeout(Duration::from_secs(8))
+        .acquire_timeout(Duration::from_secs(8))
+        .idle_timeout(Duration::from_secs(8))
+        .max_lifetime(Duration::from_secs(8))
+        // .sqlx_logging(false) // disable SQLx logging
+        // .sqlx_logging_level(log::LevelFilter::Info)
+        .set_schema_search_path("dev01"); // set default Postgres schema
+
+    let db = Database::connect(opt).await?;
+
+    Ok(())
 }

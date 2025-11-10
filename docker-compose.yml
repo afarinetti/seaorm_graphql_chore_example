@@ -1,7 +1,8 @@
 services:
   db:
-    image: postgres
+    image: postgres:18-alpine
     restart: always
+    shm_size: 128mb
     ports:
       - 5432:5432
     environment:
@@ -9,6 +10,6 @@ services:
       POSTGRES_PASSWORD: mysecretpassword
       POSTGRES_DB: chore-tracker
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/18/data
 volumes:
   pgdata:
