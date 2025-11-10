@@ -14,6 +14,7 @@ impl MigrationTrait for Migration {
                     .table(FamilyMember::Table)
                     .if_not_exists()
                     .col(uuid(FamilyMember::Id).primary_key())
+                    .col(uuid(FamilyMember::FamilyId))
                     .col(string(FamilyMember::FirstName))
                     .col(string(FamilyMember::LastName))
                     .to_owned(),
@@ -24,7 +25,7 @@ impl MigrationTrait for Migration {
             .create_foreign_key(
                 ForeignKey::create()
                     .name("FK_family_family_member")
-                    .from(FamilyMember::Table, FamilyMember::Id)
+                    .from(FamilyMember::Table, FamilyMember::FamilyId)
                     .to(Family::Table, Family::Id)
                     .on_delete(ForeignKeyAction::Cascade)
                     .on_update(ForeignKeyAction::Cascade)
@@ -44,6 +45,7 @@ impl MigrationTrait for Migration {
 pub enum FamilyMember {
     Table,
     Id,
+    FamilyId,
     FirstName,
     LastName,
 }

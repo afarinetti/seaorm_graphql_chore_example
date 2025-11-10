@@ -10,8 +10,8 @@ pub struct Model {
     #[sea_orm(primary_key, auto_increment = false)]
     pub id: Uuid,
     pub name: String,
-    #[sea_orm(has_one)]
-    pub family_member: HasOne<super::family_member::Entity>,
+    #[sea_orm(has_many)]
+    pub family_members: HasMany<super::family_member::Entity>,
 }
 
 impl ActiveModelBehavior for ActiveModel {

@@ -8,6 +8,7 @@ use sea_orm::entity::prelude::*;
 pub struct Model {
     #[sea_orm(primary_key, auto_increment = false)]
     pub id: Uuid,
+    pub family_id: Uuid,
     pub first_name: String,
     pub last_name: String,
     #[sea_orm(
