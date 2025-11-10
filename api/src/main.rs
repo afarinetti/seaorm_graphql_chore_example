@@ -1,18 +1,19 @@
+use std::env;
+
 use async_graphql::{
     dynamic::Schema,
-    http::{playground_source, GraphQLPlaygroundConfig},
+    http::{GraphQLPlaygroundConfig, playground_source},
 };
 use async_graphql_axum::{GraphQLRequest, GraphQLResponse};
 use axum::{
+    Router,
     extract::State,
     response::{self, IntoResponse},
     routing::get,
-    Router,
 };
 use dotenv::dotenv;
 use sea_orm::Database;
 use seaography::{async_graphql, lazy_static::lazy_static};
-use std::env;
 use tokio::net::TcpListener;
 
 lazy_static! {

@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["api", "entity", "migration"]
+default-members = ["api"]
 
 [workspace.package]
 description = "graphql-chore-example"
@@ -9,9 +10,7 @@ edition = "2024"
 publish = false
 
 [workspace.dependencies]
-api = { path = "api" }
 entity = { path = "entity" }
-
 axum = { version = "0.8.6" }
 async-graphql-axum = { version = "7.0.17" }
 dotenv = "0.15.0"
@@ -21,8 +20,8 @@ tracing-subscriber = { version = "0.3.20" }
 
 [workspace.dependencies.sea-orm]
 version = "~2.0.0-rc"
-features = ["sqlx-postgres", "runtime-tokio-rustls", "seaography"]
+features = ["sqlx-postgres", "runtime-tokio-rustls", "seaography", "with-uuid", "with-chrono"]
 
 [workspace.dependencies.seaography]
-version = "~2.0.0-rc.4" # seaography version
-features = ["with-decimal", "with-chrono"]
+version = "~2.0.0-rc.4"
+features = ["with-decimal", "with-uuid", "with-chrono"]
