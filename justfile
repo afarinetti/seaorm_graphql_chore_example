@@ -14,13 +14,14 @@ mig-create name:
 
 mig-generate:
     @sea-orm-cli generate entity \
-        --output-dir ./src/entities \
+        --output-dir entity/src \
+        --lib \
         --entity-format dense \
         --seaography
 
 seaog-generate:
-    @seaography-cli -o . \
-      -e src/entities \
+    @seaography-cli -o api \
+      -e entity/src \
       --framework axum \
       --database-url $DATABASE_URL \
-      seaography-crate
+      api
