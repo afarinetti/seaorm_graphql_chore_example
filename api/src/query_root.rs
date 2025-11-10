@@ -1,7 +1,6 @@
-use crate::entities::*;
 use async_graphql::dynamic::*;
 use sea_orm::DatabaseConnection;
-use seaography::{Builder, BuilderContext, async_graphql, lazy_static::lazy_static};
+use seaography::{Builder, BuilderContext, async_graphql, lazy_static::lazy_static, register_entity_modules};
 
 lazy_static! {
     static ref CONTEXT: BuilderContext = BuilderContext::default();

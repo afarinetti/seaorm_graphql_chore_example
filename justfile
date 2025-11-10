@@ -20,8 +20,9 @@ mig-generate:
         --seaography
 
 seaog-generate:
-    @seaography-cli -o api \
-      -e entity/src \
+    @seaography-cli \
+      --output-dir api \
+      --entities entity/src \
       --framework axum \
       --database-url $DATABASE_URL \
       api
