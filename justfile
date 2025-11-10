@@ -26,3 +26,6 @@ seaog-generate:
       --framework axum \
       --database-url $DATABASE_URL \
       api
+
+db-cli:
+    pgcli $DATABASE_URL
