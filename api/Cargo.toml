@@ -5,9 +5,12 @@ edition.workspace = true
 publish = false
 
 [dependencies]
+dotenv.workspace = true
+entity.workspace = true
 axum.workspace = true
 async-graphql-axum.workspace = true
 sea-orm.workspace = true
 seaography.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
+tokio.workspace = true

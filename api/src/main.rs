@@ -1,13 +1,13 @@
 use async_graphql::{
     dynamic::Schema,
-    http::{GraphQLPlaygroundConfig, playground_source},
+    http::{playground_source, GraphQLPlaygroundConfig},
 };
 use async_graphql_axum::{GraphQLRequest, GraphQLResponse};
 use axum::{
-    Router,
     extract::State,
     response::{self, IntoResponse},
     routing::get,
+    Router,
 };
 use dotenv::dotenv;
 use sea_orm::Database;
@@ -48,7 +48,7 @@ async fn main() {
     let db = Database::connect(&*DATABASE_URL)
         .await
         .expect("Fail to initialize database connection");
-    let schema = graphql_chore_example::query_root::schema(db, *DEPTH_LIMIT, *COMPLEXITY_LIMIT).unwrap();
+    let schema = api::query_root::schema(db, *DEPTH_LIMIT, *COMPLEXITY_LIMIT).unwrap();
     let app = Router::new()
         .route(&*ENDPOINT, get(graphql_playground).post(graphql_handler))
         .with_state(schema);
