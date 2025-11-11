@@ -1,7 +1,5 @@
 use sea_orm_migration::{prelude::*, schema::*};
 
-use crate::sea_orm::prelude::*;
-
 #[derive(DeriveMigrationName)]
 pub struct Migration;
 
