@@ -1,7 +1,8 @@
 set dotenv-load
+set dotenv-required
 
 default:
-  @just -l
+    @just --list
 
 run:
     cargo run
@@ -10,13 +11,17 @@ dev:
     watchexec just run
 
 db-up:
-  docker compose up -d
+    docker compose up -d
 
 db-down:
-  docker compose down
+    docker compose down
+
+db-reset:
+    @sea-orm-cli migrate fresh
+    psql $DATABASE_URL -f sql/seed_data.sql
 
 mig-create name:
-    @sea-orm-cli migrate generate {{name}} --local-time
+    @sea-orm-cli migrate generate {{ name }} --local-time
 
 mig-generate:
     @sea-orm-cli generate entity \
@@ -35,3 +40,6 @@ seaog-generate:
 
 db-cli:
     pgcli $DATABASE_URL
+
+db-cli2:
+    psql $DATABASE_URL
