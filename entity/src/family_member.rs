@@ -14,7 +14,7 @@ pub struct Model {
     pub last_name: String,
     #[sea_orm(
         belongs_to,
-        from = "id",
+        from = "family_id",
         to = "id",
         on_update = "Cascade",
         on_delete = "Cascade"

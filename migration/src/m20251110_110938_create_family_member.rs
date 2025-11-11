@@ -14,21 +14,16 @@ impl MigrationTrait for Migration {
                     .table(FamilyMember::Table)
                     .if_not_exists()
                     .col(uuid(FamilyMember::Id).primary_key())
-                    .col(uuid(FamilyMember::FamilyId))
+                    .col(uuid(FamilyMember::FamilyId)).foreign_key(
+                        ForeignKey::create()
+                            .name("FK_family_family_member")
+                            .from(FamilyMember::Table, FamilyMember::FamilyId)
+                            .to(Family::Table, Family::Id)
+                            .on_delete(ForeignKeyAction::Cascade)
+                            .on_update(ForeignKeyAction::Cascade)
+                    )
                     .col(string(FamilyMember::FirstName))
                     .col(string(FamilyMember::LastName))
-                    .to_owned(),
-            )
-            .await?;
-
-        manager
-            .create_foreign_key(
-                ForeignKey::create()
-                    .name("FK_family_family_member")
-                    .from(FamilyMember::Table, FamilyMember::FamilyId)
-                    .to(Family::Table, Family::Id)
-                    .on_delete(ForeignKeyAction::Cascade)
-                    .on_update(ForeignKeyAction::Cascade)
                     .to_owned(),
             )
             .await
