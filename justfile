@@ -3,6 +3,12 @@ set dotenv-load
 default:
   @just -l
 
+run:
+    cargo run
+
+dev:
+    watchexec just run
+
 db-up:
   docker compose up -d
 

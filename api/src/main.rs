@@ -1,5 +1,7 @@
 use std::env;
+use std::time::Duration;
 
+use anyhow::Context;
 use async_graphql::{
     dynamic::Schema,
     http::{GraphQLPlaygroundConfig, playground_source},
@@ -12,9 +14,11 @@ use axum::{
     routing::get,
 };
 use dotenv::dotenv;
-use sea_orm::Database;
+use sea_orm::{ConnectOptions, Database};
 use seaography::{async_graphql, lazy_static::lazy_static};
 use tokio::net::TcpListener;
+// use tower_http::trace::TraceLayer;
+use tracing_subscriber::EnvFilter;
 
 lazy_static! {
     static ref URL: String = env::var("URL").unwrap_or("localhost:8000".into());
@@ -40,21 +44,36 @@ async fn graphql_handler(State(schema): State<Schema>, req: GraphQLRequest) -> G
 }
 
 #[tokio::main]
-async fn main() {
+async fn main() -> anyhow::Result<()> {
     dotenv().ok();
+
     tracing_subscriber::fmt()
-        .with_max_level(tracing::Level::INFO)
+        .with_env_filter(EnvFilter::from_default_env())
         .with_test_writer()
         .init();
+
+    let mut opt = ConnectOptions::new(&*DATABASE_URL);
+    opt.max_connections(100)
+        .min_connections(5)
+        .connect_timeout(Duration::from_secs(8))
+        .acquire_timeout(Duration::from_secs(8))
+        .idle_timeout(Duration::from_secs(8))
+        .max_lifetime(Duration::from_secs(8));
+
     let db = Database::connect(&*DATABASE_URL)
         .await
-        .expect("Fail to initialize database connection");
-    let schema = api::query_root::schema(db, *DEPTH_LIMIT, *COMPLEXITY_LIMIT).unwrap();
+        .context("Failed to initialize database connection")?;
+
+    let schema = api::query_root::schema(db, *DEPTH_LIMIT, *COMPLEXITY_LIMIT)?;
+
     let app = Router::new()
         .route(&*ENDPOINT, get(graphql_playground).post(graphql_handler))
+        // .layer(TraceLayer::new_for_http())
         .with_state(schema);
-    println!("Visit GraphQL Playground at http://{}", *URL);
-    axum::serve(TcpListener::bind(&*URL).await.unwrap(), app)
+
+    tracing::info!("Visit GraphQL Playground at http://{}", *URL);
+
+    axum::serve(TcpListener::bind(&*URL).await?, app)
         .await
-        .unwrap();
+        .context("Could not start TcpListener.")
 }
