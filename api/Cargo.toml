@@ -10,6 +10,7 @@ dotenv.workspace = true
 entity.workspace = true
 axum.workspace = true
 axum-extra.workspace = true
+async-graphql.workspace = true
 async-graphql-axum.workspace = true
 sea-orm.workspace = true
 seaography.workspace = true
